@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    @apply transition-colors duration-300 ease-in-out text-slate-700 bg-slate-50 dark:text-slate-200 dark:bg-slate-950 antialiased overflow-x-hidden min-h-screen;
+  }
+}
+
+/* Custom premium styling utilities */
+.glass-panel {
+  @apply bg-white/65 dark:bg-slate-900/65 border border-white/30 dark:border-slate-800/40 backdrop-blur-lg shadow-2xl shadow-slate-200/50 dark:shadow-black/40;
+}
+
+.glass-card {
+  @apply bg-white/40 dark:bg-slate-900/40 border border-white/20 dark:border-slate-800/25 backdrop-blur-md shadow-md transition-all duration-300 ease-out;
+}
+
+.glass-input {
+  @apply bg-white/50 dark:bg-slate-900/40 border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-sm focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 dark:focus:ring-brand-500/5 focus:outline-none transition-all duration-200 ease-in-out;
+}
+
+.glass-dropdown {
+  @apply bg-white/95 dark:bg-slate-900/95 border border-slate-200/80 dark:border-slate-800/90 backdrop-blur-md shadow-2xl;
+}
+
+/* Custom background patterns */
+.grid-bg {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(77, 97, 252, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(77, 97, 252, 0.05) 1px, transparent 1px);
+}
+
+.dark .grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(77, 97, 252, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(77, 97, 252, 0.03) 1px, transparent 1px);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-800 rounded-full hover:bg-slate-400 dark:hover:bg-slate-700 transition-colors;
+}
+
+/* Pulse shimmer for loaders */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-bg {
+  background: linear-gradient(90deg, rgba(77, 97, 252, 0.05) 25%, rgba(77, 97, 252, 0.15) 50%, rgba(77, 97, 252, 0.05) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+.dark .shimmer-bg {
+  background: linear-gradient(90deg, rgba(77, 97, 252, 0.02) 25%, rgba(77, 97, 252, 0.08) 50%, rgba(77, 97, 252, 0.02) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
